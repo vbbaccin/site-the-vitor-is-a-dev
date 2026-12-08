@@ -7,10 +7,10 @@ interface MousePosition {
 
 export function useMousePosition(): MousePosition {
   const [position, setPosition] = useState<MousePosition>({ x: 0, y: 0 })
-  const rafId = useRef<number>()
+  const rafId = useRef<number | null>(null)
 
   const handleMouseMove = useCallback((event: MouseEvent) => {
-    if (rafId.current) {
+    if (rafId.current !== null) {
       cancelAnimationFrame(rafId.current)
     }
 
@@ -23,7 +23,7 @@ export function useMousePosition(): MousePosition {
     window.addEventListener('mousemove', handleMouseMove)
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
-      if (rafId.current) {
+      if (rafId.current !== null) {
         cancelAnimationFrame(rafId.current)
       }
     }

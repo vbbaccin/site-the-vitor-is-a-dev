@@ -4,6 +4,7 @@ import { AnimatedElement } from './AnimatedElement'
 
 interface Project {
   title: string
+  category: string
   description: string
   technologies: string[]
   highlights: string[]
@@ -13,177 +14,166 @@ interface Project {
 
 const projects: Project[] = [
   {
-    title: 'Módulo de Automação de Gatilhos',
+    title: 'Plataforma SaaS multicanal',
+    category: 'SaaS / Atendimento multicanal',
     description:
-      'Arquitetura Full-Stack completa desenvolvida em React/TypeScript com ASP.NET Core 8, criando um sistema robusto para rastrear alterações de usuários e disparar eventos sistêmicos em tempo real.',
-    technologies: ['React', 'TypeScript', 'ASP.NET Core 8', 'C#', 'SQL Server'],
+      'Plataforma comercial em produção para atendimento multicanal, construída com participação em arquitetura, modelagem de dados e desenvolvimento Full Stack.',
+    technologies: ['C#', 'ASP.NET Core', 'EF Core', 'React', 'TypeScript'],
     highlights: [
-      'Sistema de eventos em tempo real',
-      'Rastreamento de alterações de usuários',
-      'API RESTful escalável',
-      'Interface reativa e responsiva',
+      'Gmail e Microsoft Graph',
+      'Telegram e telefonia',
+      'Autenticação e autorização',
+      'Comunicação em tempo real com SignalR',
     ],
   },
   {
-    title: 'Workflows Inteligentes com n8n',
+    title: 'API para aplicativos móveis',
+    category: 'API / Aplicativos móveis',
     description:
-      'Criação de pipelines automatizados altamente customizados integrando Telegram e modelos de IA para processamento avançado de texto e conversão automática para áudio.',
-    technologies: ['n8n', 'Telegram API', 'Python', 'Claude API', 'Audio Processing'],
+      'API em C# e .NET Framework para projetos, tarefas, timesheet e anexos em aplicativos Android e iOS.',
+    technologies: ['C#', '.NET Framework', 'API REST', 'QR Code'],
     highlights: [
-      'Automação de fluxos complexos',
-      'Integração com Telegram',
-      'Processamento de IA',
-      'Conversão de texto para áudio',
+      'Projetos e tarefas',
+      'Controle de timesheet',
+      'Anexos',
+      'Integração com a plataforma web',
     ],
   },
   {
-    title: 'Geração de Mídia Automatizada',
+    title: 'Modernização de sistema web',
+    category: 'Modernização / Plataforma web',
     description:
-      'Desenvolvimento de fluxos inteligentes utilizando Gemini Pro API e Claude para geração e orquestração de vídeos complexos baseados em prompts, criando conteúdo de alta qualidade automaticamente.',
-    technologies: ['Gemini Pro', 'Claude API', 'Video Generation', 'Node.js', 'n8n'],
+      'Modernização de sistema legado com desenvolvimento Full Stack para uma plataforma web corporativa.',
+    technologies: ['C#', '.NET Framework', 'JavaScript', 'jQuery', 'Knockout.js'],
     highlights: [
-      'Geração automática de vídeos',
-      'Processamento de prompts complexos',
-      'Orquestração de APIs',
-      'Pipeline de mídia escalável',
+      'Evolução de sistema legado',
+      'Funcionalidades web',
+      'Integração com sistemas corporativos',
+      'Interface corporativa',
+    ],
+  },
+  {
+    title: 'Aplicação fiscal para NFS-e',
+    category: 'Desktop / Fiscal',
+    description:
+      'Aplicação inicial em C# e Windows Forms para emissão e cancelamento de NFS-e e integração com prefeituras.',
+    technologies: ['C#', 'Windows Forms', 'XML', 'Web Services'],
+    highlights: [
+      'Emissão e cancelamento',
+      'Assinatura digital de XML',
+      'Integração com prefeituras',
+      'Processos fiscais',
+    ],
+  },
+  {
+    title: 'Sistema de gestão empresarial',
+    category: 'ERP / Sistema legado',
+    description:
+      'Desenvolvimento e manutenção de módulos, relatórios, funcionalidades e correções em uma aplicação empresarial.',
+    technologies: ['Clipper', 'Harbour', 'SQL', 'relatórios'],
+    highlights: [
+      'Gestão empresarial',
+      'Módulos e relatórios',
+      'Correções e manutenção',
+      'Evolução de sistema legado',
     ],
   },
 ]
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <AnimatedElement>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-center">
-            Projetos Significativos
-          </h2>
-          <p className="text-gray-400 text-center mb-16 text-lg max-w-2xl mx-auto">
-            Soluções reais que demonstram expertise em arquitetura, automação e inovação tecnológica
+    <section id="projects" className="relative py-20 sm:py-28">
+      <div className="section-shell">
+        <AnimatedElement className="max-w-3xl">
+          <div className="section-eyebrow">Experiência aplicada</div>
+          <h2 className="section-title">Competências demonstradas em diferentes tipos de produto e sistema.</h2>
+          <p className="section-copy mt-6">
+            Selecionei casos que mostram minha forma de pensar: arquitetura organizada, automacao util e
+            interfaces que ajudam a comunicar valor com mais precisao.
           </p>
         </AnimatedElement>
 
         <motion.div
-          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+          className="mt-12 grid gap-6 lg:grid-cols-2 xl:grid-cols-3"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={{
             hidden: {},
             visible: {
-              transition: {
-                staggerChildren: 0.2,
-              },
+              transition: { staggerChildren: 0.12 },
             },
           }}
         >
           {projects.map((project) => (
-            <motion.div
+            <motion.article
               key={project.title}
               variants={{
-                hidden: { opacity: 0, y: 50 },
+                hidden: { opacity: 0, y: 26 },
                 visible: { opacity: 1, y: 0 },
               }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              whileHover={{
-                y: -12,
-                transition: { duration: 0.3 },
-              }}
-              className="group relative h-full bg-gradient-to-br from-dark-800/50 to-dark-900/50 backdrop-blur border border-dark-700 rounded-2xl p-8 overflow-hidden cursor-pointer"
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="panel group flex h-full flex-col p-7"
             >
-              {/* Glow background */}
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-neon-green/5 to-neon-emerald/5 rounded-2xl"
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.3 }}
-              />
+              <p className="font-mono text-xs uppercase tracking-[0.28em] text-neon-green">
+                {project.category}
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold text-white">{project.title}</h3>
+              <p className="mt-4 flex-1 text-sm leading-7 text-slate-400">{project.description}</p>
 
-              <div className="relative z-10">
-                <motion.h3
-                  className="text-2xl font-bold mb-3 text-white"
-                  whileHover={{ color: '#10b981' }}
-                  transition={{ duration: 0.2 }}
-                >
-                  {project.title}
-                </motion.h3>
-
-                <p className="text-gray-400 mb-6 leading-relaxed">
-                  {project.description}
+              <div className="mt-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">
+                  Destaques
                 </p>
-
-                {/* Highlights */}
-                <div className="mb-6">
-                  <p className="text-sm font-semibold text-neon-green mb-3 uppercase tracking-wider">
-                    Destaques
-                  </p>
-                  <ul className="space-y-2">
-                    {project.highlights.map((highlight) => (
-                      <li key={highlight} className="text-sm text-gray-400 flex items-start">
-                        <span className="w-1.5 h-1.5 rounded-full bg-neon-green mr-2 mt-1.5 flex-shrink-0" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Technologies */}
-                <div className="mb-6">
-                  <p className="text-sm font-semibold text-gray-400 mb-3 uppercase tracking-wider">
-                    Stack
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <motion.span
-                        key={tech}
-                        className="px-3 py-1 rounded-full text-xs font-medium bg-dark-700/50 border border-dark-600 text-gray-300"
-                        whileHover={{
-                          borderColor: '#10b981',
-                          scale: 1.05,
-                        }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        {tech}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Links */}
-                <div className="flex gap-3 pt-4 border-t border-dark-700/50">
-                  {project.github && (
-                    <motion.a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-neon-green transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <Github size={16} />
-                      Código
-                    </motion.a>
-                  )}
-                  {project.link && (
-                    <motion.a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-neon-green transition-colors"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <ExternalLink size={16} />
-                      Visualizar
-                    </motion.a>
-                  )}
-                </div>
+                <ul className="mt-3 space-y-2">
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight} className="flex items-start gap-3 text-sm text-slate-300">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-neon-lime" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.div>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div className="mt-6 flex gap-4 border-t border-white/8 pt-5 text-sm text-slate-400">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white"
+                  >
+                    <Github size={16} />
+                    Codigo
+                  </a>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 hover:text-white"
+                  >
+                    <ExternalLink size={16} />
+                    Ver projeto
+                  </a>
+                )}
+              </div>
+            </motion.article>
           ))}
         </motion.div>
       </div>
     </section>
   )
 }
-

@@ -1,117 +1,84 @@
-import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react'
+import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react'
 import { AnimatedElement } from './AnimatedElement'
 import { Button } from './ui/button'
 
+const socialLinks = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/vbbaccin',
+    icon: Github,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://linkedin.com/in/vitor-bidinotto-baccin',
+    icon: Linkedin,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:vitor.baccin@gmail.com',
+    icon: Mail,
+  },
+]
+
 export function FooterSection() {
   const currentYear = new Date().getFullYear()
-  const email = 'vbbacin@gmail.com'
 
   return (
     <section
       id="contact"
-      className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-dark-700/50"
+      className="relative border-t border-white/6 py-20 sm:py-24"
     >
-      <style>{`
-        @keyframes socialHover {
-          from { transform: translateY(0); }
-          to { transform: translateY(-8px); }
-        }
+      <div className="section-shell">
+        <AnimatedElement className="panel p-8 sm:p-10">
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div>
+              <div className="section-eyebrow">Contato</div>
+              <h2 className="section-title">Aberto a oportunidades, consultorias e colaboracoes bem construidas.</h2>
+              <p className="section-copy mt-5 max-w-2xl">
+                Se voce precisa de alguem para estruturar um produto, melhorar a presenca de um sistema
+                existente ou tirar uma automacao do papel com mais criterio, estou disponivel para conversar.
+              </p>
+            </div>
 
-        .social-link {
-          transition: all 0.3s ease;
-        }
+            <a href="mailto:vitor.baccin@gmail.com?subject=Conversa sobre uma oportunidade">
+              <Button
+                size="lg"
+                className="rounded-full border border-neon-green/30 bg-neon-green px-8 text-dark-950 hover:bg-[#7be0cf]"
+              >
+                Iniciar conversa
+                <ArrowRight size={18} />
+              </Button>
+            </a>
+          </div>
 
-        .social-link:hover {
-          animation: socialHover 0.3s ease forwards;
-          border-color: rgb(16, 185, 129);
-          box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
-        }
-
-        .social-link:hover svg {
-          color: rgb(16, 185, 129);
-        }
-
-        .cta-button {
-          transition: all 0.3s ease;
-        }
-
-        .cta-button:hover {
-          transform: translateX(5px);
-        }
-      `}</style>
-
-      <div className="max-w-6xl mx-auto">
-        {/* Contact CTA */}
-        <AnimatedElement animation="fade-in-up">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">Vamos Colaborar?</h2>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
-              Estou sempre aberto a novas oportunidades em desenvolvimento Full-Stack,
-              arquitetura de sistemas e automação inteligente.
-            </p>
-
-            <div className="cta-button inline-block">
-              <a href={`mailto:${email}`}>
-                <Button
-                  size="lg"
-                  className="bg-neon-green hover:bg-neon-green/80 text-dark-950 font-semibold gap-2 glow-green"
+          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+            {socialLinks.map((item) => {
+              const Icon = item.icon
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="rounded-2xl border border-white/8 bg-white/[0.03] px-5 py-4 text-slate-300 transition-all hover:border-neon-green/30 hover:bg-white/[0.05] hover:text-white"
                 >
-                  Iniciar Conversa
-                  <ArrowRight size={18} />
-                </Button>
-              </a>
-            </div>
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-xl border border-white/10 p-2">
+                      <Icon size={18} />
+                    </div>
+                    <span className="text-sm font-medium">{item.label}</span>
+                  </div>
+                </a>
+              )
+            })}
           </div>
-        </AnimatedElement>
 
-        {/* Social Links */}
-        <AnimatedElement delay={0.2} animation="fade-in-up">
-          <div className="flex flex-wrap justify-center gap-6 mb-16">
-            <a
-              href="https://github.com/vbbaccin"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link flex items-center gap-2 px-6 py-3 rounded-xl bg-dark-800/50 border border-dark-700 hover:bg-dark-700 transition-all"
-            >
-              <Github className="w-5 h-5 text-gray-400 transition-colors duration-300" />
-              <span className="text-sm text-gray-400">GitHub</span>
-            </a>
-
-            <a
-              href="https://linkedin.com/in/vitorbidinotto"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-link flex items-center gap-2 px-6 py-3 rounded-xl bg-dark-800/50 border border-dark-700 hover:bg-dark-700 transition-all"
-            >
-              <Linkedin className="w-5 h-5 text-gray-400 transition-colors duration-300" />
-              <span className="text-sm text-gray-400">LinkedIn</span>
-            </a>
-
-            <a
-              href={`mailto:${email}`}
-              className="social-link flex items-center gap-2 px-6 py-3 rounded-xl bg-dark-800/50 border border-dark-700 hover:bg-dark-700 transition-all"
-            >
-              <Mail className="w-5 h-5 text-gray-400 transition-colors duration-300" />
-              <span className="text-sm text-gray-400">Email</span>
-            </a>
-          </div>
-        </AnimatedElement>
-
-        {/* Footer */}
-        <AnimatedElement delay={0.4} animation="fade-in-up">
-          <div className="border-t border-dark-700/50 pt-8">
-            <div className="flex flex-col sm:flex-row justify-between items-center">
-              <p className="text-gray-500 text-sm">
-                © {currentYear} Vitor Bidinotto Baccin. Todos os direitos reservados.
-              </p>
-              <p className="text-gray-500 text-sm mt-4 sm:mt-0">
-                Desenvolvido com React, TypeScript e Tailwind CSS
-              </p>
-            </div>
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/8 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+            <p>{currentYear} Vitor Bidinotto Baccin. Portfolio em React, TypeScript e Tailwind CSS.</p>
+            <p>Construido para comunicar maturidade tecnica com mais clareza.</p>
           </div>
         </AnimatedElement>
       </div>
     </section>
   )
 }
-

@@ -1,91 +1,52 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         dark: {
-          50: "#f9fafb",
-          100: "#f3f4f6",
-          200: "#e5e7eb",
-          300: "#d1d5db",
-          400: "#9ca3af",
-          500: "#6b7280",
-          600: "#4b5563",
-          700: "#374151",
-          800: "#1f2937",
-          900: "#111827",
-          950: "#030712",
+          50: '#eef4f7',
+          100: '#dce7ed',
+          200: '#b8cdd8',
+          300: '#93b1c0',
+          400: '#6b90a4',
+          500: '#4f7488',
+          600: '#355566',
+          700: '#213b49',
+          800: '#152935',
+          900: '#0d1c26',
+          950: '#07111a',
         },
         neon: {
-          green: "#10b981",
-          emerald: "#34d399",
-          lime: "#84cc16",
+          green: '#5fd3bf',
+          emerald: '#3cb9ab',
+          lime: '#f3b25e',
         },
+        border: 'rgba(124, 161, 179, 0.18)',
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        geist: ["Geist", "sans-serif"],
+        sans: ['"Space Grotesk"', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
       },
-      animation: {
-        "fade-in-up": "fadeInUp 0.8s ease-out forwards",
-        "slide-in-left": "slideInLeft 0.8s ease-out forwards",
-        "slide-in-right": "slideInRight 0.8s ease-out forwards",
-        "scale-in": "scaleIn 0.6s ease-out forwards",
-        "float": "float 3s ease-in-out infinite",
+      boxShadow: {
+        glow: '0 18px 60px rgba(95, 211, 191, 0.18)',
       },
       keyframes: {
         fadeInUp: {
-          "0%": {
-            opacity: "0",
-            transform: "translateY(30px)",
+          '0%': {
+            opacity: '0',
+            transform: 'translateY(24px)',
           },
-          "100%": {
-            opacity: "1",
-            transform: "translateY(0)",
-          },
-        },
-        slideInLeft: {
-          "0%": {
-            opacity: "0",
-            transform: "translateX(-50px)",
-          },
-          "100%": {
-            opacity: "1",
-            transform: "translateX(0)",
+          '100%': {
+            opacity: '1',
+            transform: 'translateY(0)',
           },
         },
-        slideInRight: {
-          "0%": {
-            opacity: "0",
-            transform: "translateX(50px)",
-          },
-          "100%": {
-            opacity: "1",
-            transform: "translateX(0)",
-          },
-        },
-        scaleIn: {
-          "0%": {
-            opacity: "0",
-            transform: "scale(0.95)",
-          },
-          "100%": {
-            opacity: "1",
-            transform: "scale(1)",
-          },
-        },
-        float: {
-          "0%, 100%": {
-            transform: "translateY(0px)",
-          },
-          "50%": {
-            transform: "translateY(-10px)",
-          },
-        },
+      },
+      animation: {
+        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
       },
     },
   },
   plugins: [],
 }
-

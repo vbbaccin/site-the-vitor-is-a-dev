@@ -1,47 +1,44 @@
-import { Download, ExternalLink } from 'lucide-react'
+import { Mail, MessageSquare } from 'lucide-react'
 import { AnimatedElement } from './AnimatedElement'
 import { Button } from './ui/button'
 
 export function CVSection() {
-  const handleDownloadCV = () => {
-    // Cria um link de download do CV
-    const link = document.createElement('a')
-    link.href = '/cv-vitor-bidinotto.pdf' // Substitua pelo caminho real do CV
-    link.download = 'CV - Vitor Bidinotto Baccin.pdf'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   return (
-    <section className="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative py-12 sm:py-20">
+      <div className="section-shell">
         <AnimatedElement animation="fade-in-up">
-          <div className="bg-gradient-to-r from-neon-green/10 to-neon-emerald/10 border border-neon-green/20 rounded-2xl p-8 sm:p-12 text-center">
-            <h3 className="text-2xl sm:text-3xl font-bold mb-4">Pronto Para Colaborar?</h3>
-            <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
-              Tenho meu CV preparado e estou sempre buscando novas oportunidades desafiadoras
+          <div className="panel-strong overflow-hidden p-8 text-center sm:p-12">
+            <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-green">
+              Próximo passo
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                onClick={handleDownloadCV}
-                size="lg"
-                className="bg-neon-green hover:bg-neon-green/80 text-dark-950 font-semibold gap-2 glow-green"
-              >
-                <Download size={18} />
-                Download CV
-              </Button>
+            <h3 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
+              Se o projeto pede critério técnico e uma boa camada visual, vamos conversar.
+            </h3>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
+              Formado em Análise e Desenvolvimento de Sistemas pelo Senac-RS, com português nativo
+              e inglês básico a intermediário. Solicite o currículo completo por email.
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+              <a href="mailto:vitor.baccin@gmail.com?subject=Solicitação do currículo de Vitor Baccin">
+                <Button
+                  size="lg"
+                  className="rounded-full border border-neon-green/30 bg-neon-green px-8 text-dark-950 hover:bg-[#7be0cf]"
+                >
+                  <Mail size={18} />
+                  Solicitar CV por email
+                </Button>
+              </a>
               <Button
                 onClick={() => {
                   const element = document.getElementById('contact')
-                  element?.scrollIntoView({ behavior: 'smooth' })
+                  element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
                 size="lg"
                 variant="outline"
-                className="border-neon-green text-neon-green hover:bg-neon-green/10 gap-2"
+                className="rounded-full border border-white/15 bg-white/5 px-8 text-white hover:bg-white/10"
               >
-                <ExternalLink size={18} />
-                Conecte-se Comigo
+                <MessageSquare size={18} />
+                Ir para contato
               </Button>
             </div>
           </div>

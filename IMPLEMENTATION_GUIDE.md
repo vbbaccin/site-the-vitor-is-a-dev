@@ -61,14 +61,11 @@ Seu portfólio foi elevado com **4 fases de melhorias**, entregando:
 
 ### **FASE 4 ✓ - Funcionalidade Real**
 
-#### 4.1 **Formulário de Contato Modal** 📧
-- `src/components/ContactFormDialog.tsx`
-- Modal responsivo com overlay
-- Campos validados: Nome, Email, Assunto, Mensagem
-- Validação em tempo real com **Zod**
-- Integração com **Web3Forms** (sem backend necessário!)
-- Estados: Loading, Success, Error
-- **Como testar:** Clicar em "Entrar em Contato" no HeroSection
+#### 4.1 **Contato por Email** 📧
+- O CTA "Falar comigo" abre o cliente de email
+- Os links de contato usam o endereço real do portfólio
+- Não há formulário externo ou chave de API
+- **Como testar:** Clicar em "Falar comigo" no HeroSection
 
 #### 4.2 **SEO & Open Graph** 🔗
 - `src/components/SEOHead.tsx`
@@ -88,7 +85,6 @@ src/components/
 ├── ScrollProgressBar.tsx         (35 linhas)
 ├── TerminalAboutSection.tsx      (120 linhas)
 ├── ExperienceTimeline.tsx        (150 linhas)
-├── ContactFormDialog.tsx         (140 linhas)
 ├── SEOHead.tsx                   (50 linhas)
 └── ui/
     └── magnetic-button.tsx       (60 linhas)
@@ -103,7 +99,7 @@ src/hooks/
 
 ### Config
 ```
-.env.example                       (Novo - chave Web3Forms)
+.env.example                       (URLs e endereço de contato)
 ```
 
 ---
@@ -113,33 +109,9 @@ src/hooks/
 | Arquivo | Mudança | Impacto |
 |---------|---------|--------|
 | `src/App.tsx` | Integrou HelmetProvider, ScrollProgressBar, CustomCursor, SEOHead | Alto |
-| `src/components/HeroSection.tsx` | Substituiu Button por MagneticButton, adicionou ContactFormDialog | Médio |
+| `src/components/HeroSection.tsx` | Substituiu Button por MagneticButton e adicionou contato por email | Médio |
 | `tsconfig.json` | Adicionou tipos Vite | Baixo |
 | `package.json` | Adicionou 4 dependências | Baixo |
-
----
-
-## 🔧 Configuração Necessária
-
-### 1. **Web3Forms (para Formulário de Contato)**
-
-O formulário precisa de uma chave pública do Web3Forms para funcionar.
-
-#### Passos:
-1. Acesse https://web3forms.com/
-2. Crie uma conta gratuita (ou faça login)
-3. Copie sua **API Key** pública
-4. Crie arquivo `.env.local` na raiz do projeto:
-
-```env
-VITE_WEB3FORMS_KEY=sua_chave_aqui
-```
-
-5. **NÃO commite** este arquivo (já está no `.gitignore`)
-
-#### Teste:
-- Em desenvolvimento (npm run dev), o formulário enviará para seu email cadastrado
-- Em produção (Cloudflare Pages), configure a mesma variável de ambiente no dashboard
 
 ---
 
@@ -154,9 +126,6 @@ npm install
 ```bash
 # Copiar arquivo de exemplo
 cp .env.example .env.local
-
-# Editar .env.local e adicionar sua chave Web3Forms
-VITE_WEB3FORMS_KEY=your_key_here
 ```
 
 ### 3. **Iniciar servidor de desenvolvimento**
@@ -297,9 +266,6 @@ dist/assets/index-...js      435.44 kB   (gzip: 138.41 kB)
 
 ## 🐛 Troubleshooting
 
-### Problema: Formulário não envia
-**Solução:** Verificar se `.env.local` tem `VITE_WEB3FORMS_KEY` válida. Console deve mostrar resposta.
-
 ### Problema: Cursor não desaparece em mobile
 **Solução:** Esperado! CustomCursor desabilita em touch devices. Refreshar página se bugado.
 
@@ -317,17 +283,15 @@ dist/assets/index-...js      435.44 kB   (gzip: 138.41 kB)
 - [React Hook Form Docs](https://react-hook-form.com/)
 - [Zod Docs](https://zod.dev/)
 - [React Helmet Async](https://github.com/steverandy/react-helmet-async)
-- [Web3Forms Docs](https://web3forms.com/documentation)
 
 ---
 
 ## 🎉 Próximos Passos
 
 1. **Teste tudo localmente** (npm run dev)
-2. **Configure Web3Forms** (copy .env.local com chave)
-3. **Customize cores/conteúdo** conforme preferência
-4. **Deploy no Cloudflare Pages** (variável de ambiente la também)
-5. **Compartilhe no LinkedIn** para ver Open Graph em ação!
+2. **Customize cores/conteúdo** conforme preferência
+3. **Deploy no Cloudflare Pages**
+4. **Compartilhe no LinkedIn** para ver Open Graph em ação!
 
 ---
 
@@ -336,7 +300,6 @@ dist/assets/index-...js      435.44 kB   (gzip: 138.41 kB)
 Se encontrar erros:
 1. Verificar console do navegador (F12)
 2. Rodar `npm run build` para compilar
-3. Verificar `.env.local` existe com chave Web3Forms
 
 ---
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 interface UseTypewriterProps {
   text: string
@@ -13,43 +13,43 @@ export function useTypewriter({
   delay = 0,
   enabled = true,
 }: UseTypewriterProps) {
-  const [displayText, setDisplayText] = useState('')
-  const [isComplete, setIsComplete] = useState(false)
+  const [displayText, setDisplayText] = useState(() => (enabled ? '' : text))
+  const [isComplete, setIsComplete] = useState(() => !enabled)
 
   useEffect(() => {
     if (!enabled) {
-      setDisplayText(text)
-      setIsComplete(true)
       return
     }
 
-    let timeoutId: ReturnType<typeof setTimeout>
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
     let charIndex = 0
 
-    const startTyping = () => {
-      const typeChar = () => {
-        if (charIndex < text.length) {
-          setDisplayText(text.slice(0, charIndex + 1))
-          charIndex++
-          timeoutId = setTimeout(typeChar, speed)
-        } else {
-          setIsComplete(true)
-        }
+    const typeChar = () => {
+      if (charIndex < text.length) {
+        setDisplayText(text.slice(0, charIndex + 1))
+        charIndex += 1
+        timeoutId = setTimeout(typeChar, speed)
+      } else {
+        setIsComplete(true)
       }
-
-      timeoutId = setTimeout(typeChar, delay)
     }
 
-    startTyping()
+    timeoutId = setTimeout(() => {
+      setDisplayText('')
+      setIsComplete(false)
+      typeChar()
+    }, delay)
 
     return () => {
-      if (timeoutId) clearTimeout(timeoutId)
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+      }
     }
-  }, [text, speed, delay, enabled])
+  }, [delay, enabled, speed, text])
 
   const reset = () => {
-    setDisplayText('')
-    setIsComplete(false)
+    setDisplayText(enabled ? '' : text)
+    setIsComplete(!enabled)
   }
 
   return { displayText, isComplete, reset }

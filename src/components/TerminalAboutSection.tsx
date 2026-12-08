@@ -4,12 +4,13 @@ import { Code2 } from 'lucide-react'
 
 const jsonContent = `{
   "nome": "Vitor Baccin",
-  "role": "Full-Stack Developer & Arquiteto de Sistemas",
+  "role": "Desenvolvedor .NET Sênior & Full Stack",
   "expertise": {
     "backend": ["C#", "ASP.NET Core 8", "Entity Framework"],
     "frontend": ["React", "TypeScript", "Tailwind CSS"],
     "databases": ["MySQL", "SQL Server"],
-    "ai_automation": ["Gemini Pro", "Claude API", "n8n"]
+    "integracoes": ["Microsoft Graph", "Gmail", "Telegram", "Azure DevOps"],
+    "automacao": ["n8n", "OAuth 2.0", "SignalR"]
   },
   "paixao": "Transformar ideias complexas em soluções escaláveis",
   "foco": "Arquitetura robusta, performance e IA/Automação"
@@ -121,8 +122,8 @@ export function TerminalAboutSection() {
         >
           <p className="text-gray-300 text-lg leading-relaxed">
             Sou um desenvolvedor Full-Stack apaixonado por arquitetura de sistemas robustos e escaláveis.
-            Com mais de 5 anos de experiência, especializei-me em transformar ideias complexas em soluções
-            elegantes e performáticas que geram impacto real nos negócios.
+            Com 20 anos de experiência, especializei-me em evoluir sistemas corporativos,
+            plataformas SaaS e integrações que geram impacto real nos negócios.
           </p>
           <p className="text-gray-300 text-lg leading-relaxed">
             Trabalho com tecnologias modernas como React, TypeScript, C# e ASP.NET Core, sempre focando em
@@ -141,10 +142,10 @@ export function TerminalAboutSection() {
           className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6"
         >
           {[
-            { value: '5+', label: 'Anos de Experiência' },
-            { value: '20+', label: 'Projetos Completados' },
-            { value: '100%', label: 'Satisfação de Clientes' },
-            { value: '10+', label: 'Tecnologias Dominadas' },
+            { value: '20', label: 'Anos de Experiência' },
+            { value: '2006', label: 'Início da carreira' },
+            { value: 'SaaS', label: 'Produto em Produção' },
+            { value: '.NET', label: 'Especialidade Principal' },
           ].map((stat, index) => (
             <motion.div
               key={index}

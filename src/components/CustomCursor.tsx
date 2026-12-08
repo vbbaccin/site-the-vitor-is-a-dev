@@ -1,22 +1,17 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useMousePosition } from '../hooks/useMousePosition'
 
 export function CustomCursor() {
   const { x, y } = useMousePosition()
   const [isHovering, setIsHovering] = useState(false)
-  const [isTouchDevice, setIsTouchDevice] = useState(false)
+  const [isTouchDevice] = useState(
+    () => navigator.maxTouchPoints > 0 || window.ontouchstart !== undefined
+  )
 
   useEffect(() => {
-    // Detecta se é device com touch
-    const hasTouchCapability = () => {
-      return navigator.maxTouchPoints > 0 || window.ontouchstart !== undefined
-    }
+    const handleMouseOver = (event: MouseEvent) => {
+      const target = event.target as HTMLElement
 
-    setIsTouchDevice(hasTouchCapability())
-
-    // Detecta hover em elementos clicáveis
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
       if (
         target.tagName === 'A' ||
         target.tagName === 'BUTTON' ||
@@ -45,7 +40,6 @@ export function CustomCursor() {
 
   return (
     <>
-      {/* Cursor principal */}
       <div
         className="fixed pointer-events-none z-50 transition-all duration-75 ease-out"
         style={{
@@ -55,7 +49,7 @@ export function CustomCursor() {
         }}
       >
         <div
-          className={`w-2 h-2 rounded-full pointer-events-none transition-all duration-200 ${
+          className={`pointer-events-none h-2 w-2 rounded-full transition-all duration-200 ${
             isHovering
               ? 'bg-neon-green shadow-lg shadow-neon-green/50'
               : 'bg-neon-green/70 shadow-md shadow-neon-green/30'
@@ -63,7 +57,6 @@ export function CustomCursor() {
         />
       </div>
 
-      {/* Halo/Ring effect (apenas no hover) */}
       {isHovering && (
         <div
           className="fixed pointer-events-none z-50 transition-all duration-200"
@@ -73,17 +66,18 @@ export function CustomCursor() {
             transform: 'translate(-50%, -50%)',
           }}
         >
-          <div className="w-6 h-6 border border-neon-green/40 rounded-full animate-pulse" />
+          <div className="h-6 w-6 animate-pulse rounded-full border border-neon-green/40" />
         </div>
       )}
 
-      {/* CSS para esconder cursor padrão */}
       <style>{`
         @media (hover: hover) {
           html {
             cursor: none;
           }
-          a, button {
+
+          a,
+          button {
             cursor: none;
           }
         }

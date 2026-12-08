@@ -1,93 +1,89 @@
-import { Code2, Zap, Target } from 'lucide-react'
+import { Code2, Target, Zap } from 'lucide-react'
 import { AnimatedElement } from './AnimatedElement'
 
-export function AboutSection() {
-  const highlights = [
-    {
-      icon: Code2,
-      title: 'Full-Stack Developer',
-      description: 'Especialista em desenvolvimento completo, criando soluções escaláveis do frontend ao backend',
-    },
-    {
-      icon: Zap,
-      title: 'Arquitetura & Performance',
-      description: 'Foco em design de sistemas robustos e otimizados para máxima eficiência',
-    },
-    {
-      icon: Target,
-      title: 'Inovação com IA',
-      description: 'Integrando modelos de IA e automação inteligente em aplicações modernas',
-    },
-  ]
+const highlights = [
+  {
+    icon: Code2,
+    title: 'Full-stack de ponta a ponta',
+    description:
+      'Experiência com interfaces, APIs, integrações e fluxos completos, do legado a plataformas SaaS.',
+  },
+  {
+    icon: Zap,
+    title: 'Arquitetura com objetivo claro',
+    description:
+      'Decisões técnicas guiadas por modelagem de dados, previsibilidade operacional e evolução do produto.',
+  },
+  {
+    icon: Target,
+    title: 'Automação integrada',
+    description:
+      'Uso de n8n e integrações entre sistemas para automatizar processos e reduzir trabalho operacional.',
+  },
+]
 
+const stats = [
+  { value: '20', label: 'anos de experiência' },
+  { value: '2006', label: 'desde o início da carreira' },
+  { value: 'SaaS', label: 'produtos em produção' },
+  { value: '.NET', label: 'especialidade principal' },
+]
+
+export function AboutSection() {
   return (
-    <section id="about" className="relative py-20 sm:py-32 px-4 sm:px-6 lg:px-8 bg-dark-900/50">
-      <div className="max-w-6xl mx-auto">
-        <AnimatedElement>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-4 text-center">Sobre Mim</h2>
-          <p className="text-gray-400 text-center mb-16 text-lg max-w-2xl mx-auto">
-            Desenvolvedor apaixonado por criar soluções inovadoras que impactam negócios
+    <section id="about" className="relative py-20 sm:py-28">
+      <div className="section-shell">
+        <AnimatedElement className="max-w-3xl">
+          <div className="section-eyebrow">Sobre</div>
+          <h2 className="section-title">Tecnologia boa precisa parecer confiavel antes mesmo do deploy.</h2>
+          <p className="section-copy mt-6">
+            Minha atuação une engenharia de software, arquitetura e visão de produto.
+            Isso significa pensar na estrutura do sistema, na integração entre áreas e na operação real dos usuários.
           </p>
         </AnimatedElement>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-          <AnimatedElement animation="slide-in-left">
-            <div className="space-y-6">
-              <p className="text-gray-300 text-lg leading-relaxed">
-                Sou um desenvolvedor Full-Stack com experiência em arquitetura de sistemas robustos e escaláveis. Especializado em transformar ideias complexas em soluções elegantes e performáticas.
+        <div className="mt-14 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <AnimatedElement animation="slide-in-left" className="panel p-8 sm:p-10">
+            <div className="grid gap-6">
+              <p className="text-lg leading-8 text-slate-200">
+                Minha base está em C#, .NET, ASP.NET Core, Entity Framework Core e SQL.
+                Também atuo em front-end com React e TypeScript, além de APIs, autenticação,
+                integrações e comunicação em tempo real.
               </p>
-              <p className="text-gray-300 text-lg leading-relaxed">
-                Trabalho com tecnologias modernas como React, TypeScript, ASP.NET Core e integro soluções inteligentes com IA, sempre focando em qualidade, performance e boas práticas de desenvolvimento.
-              </p>
-              <p className="text-gray-300 text-lg leading-relaxed">
-                Minha paixão é criar interfaces responsivas e intuitivas combinadas com backends poderosos, além de explorar novas possibilidades com automação e inteligência artificial.
+              <p className="text-lg leading-8 text-slate-300">
+                Atuo desde a manutenção de sistemas legados até decisões de arquitetura de plataformas SaaS.
+                Sou formado em Análise e Desenvolvimento de Sistemas pela Faculdade de Tecnologia Senac-RS.
               </p>
             </div>
           </AnimatedElement>
 
-          <AnimatedElement animation="slide-in-right">
-            <div className="grid gap-6">
-              {highlights.map((highlight, index) => {
-                const Icon = highlight.icon
-                return (
-                  <div
-                    key={index}
-                    className="p-6 rounded-xl bg-dark-800/50 border border-dark-700/50 hover:border-neon-green/50 transition-all duration-300"
-                  >
-                    <div className="flex items-start gap-4">
-                      <Icon className="text-neon-green flex-shrink-0 mt-1" size={24} />
-                      <div>
-                        <h3 className="font-bold text-white mb-2">{highlight.title}</h3>
-                        <p className="text-gray-400 text-sm">{highlight.description}</p>
-                      </div>
+          <AnimatedElement animation="slide-in-right" className="grid gap-4">
+            {highlights.map((highlight) => {
+              const Icon = highlight.icon
+              return (
+                <article key={highlight.title} className="panel p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="rounded-2xl border border-neon-green/20 bg-neon-green/10 p-3 text-neon-green">
+                      <Icon size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{highlight.title}</h3>
+                      <p className="mt-2 text-sm leading-7 text-slate-400">{highlight.description}</p>
                     </div>
                   </div>
-                )
-              })}
-            </div>
+                </article>
+              )
+            })}
           </AnimatedElement>
         </div>
 
-        {/* Stats */}
-        <AnimatedElement animation="fade-in-up">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { value: '5+', label: 'Anos de Experiência' },
-              { value: '20+', label: 'Projetos Completados' },
-              { value: '100%', label: 'Satisfação de Clientes' },
-              { value: '10+', label: 'Tecnologias Dominadas' },
-            ].map((stat, index) => (
-              <div
-                key={index}
-                className="p-4 sm:p-6 rounded-lg bg-dark-800/50 border border-dark-700/50 text-center hover:border-neon-green/30 transition-colors"
-              >
-                <div className="text-2xl sm:text-3xl font-bold text-neon-green mb-2">
-                  {stat.value}
-                </div>
-                <p className="text-gray-400 text-xs sm:text-sm">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+        <AnimatedElement animation="fade-in-up" className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="panel px-6 py-7">
+              <div className="text-3xl font-bold text-white">{stat.value}</div>
+              <p className="mt-2 text-sm uppercase tracking-[0.18em] text-slate-400">{stat.label}</p>
+            </div>
+          ))}
         </AnimatedElement>
       </div>
     </section>

@@ -3,8 +3,7 @@
 ## ✅ O Que Foi Feito
 
 1. **Desabilitei o CustomCursor** (estava causando conflito)
-2. **Adicionei validação** para a chave Web3Forms
-3. **Adicionei media query** para melhor compatibilidade
+2. **Adicionei media query** para melhor compatibilidade
 
 ---
 
@@ -86,18 +85,6 @@ npm run build
 
 ---
 
-## 📧 Importante - Formulário de Contato
-
-**Não esqueça de criar `.env.local` na raiz:**
-
-```bash
-# Na pasta raiz do projeto
-echo "VITE_WEB3FORMS_KEY=sua_chave_aqui" > .env.local
-```
-
-Sem isso, o formulário mostrará erro quando tentar enviar.
-
----
 
 **Status:** ✅ Pronto para testar  
 **Versão:** v1.0.1 - Fix Edition

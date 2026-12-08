@@ -1,41 +1,41 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
+const navItems = [
+  { label: 'Sobre', id: 'about' },
+  { label: 'Expertise', id: 'skills' },
+  { label: 'Projetos', id: 'projects' },
+  { label: 'Contato', id: 'contact' },
+]
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: 'smooth' })
+    element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setIsMenuOpen(false)
   }
 
-  const navItems = [
-    { label: 'Sobre', id: 'about' },
-    { label: 'Expertise', id: 'skills' },
-    { label: 'Projetos', id: 'projects' },
-    { label: 'Contato', id: 'contact' },
-  ]
-
   return (
-    <header className="fixed top-0 w-full z-50 bg-dark-950/80 backdrop-blur-md border-b border-dark-700/30">
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/6 bg-dark-950/72 backdrop-blur-xl">
+      <nav className="section-shell py-4">
+        <div className="flex items-center justify-between gap-6">
           <button
             onClick={() => scrollToSection('hero')}
-            className="text-xl font-bold bg-gradient-to-r from-neon-green to-neon-emerald bg-clip-text text-transparent hover:opacity-80 transition-opacity"
+            className="text-left"
+            aria-label="Ir para o inicio"
           >
-            VB
+            <span className="block text-xs uppercase tracking-[0.35em] text-neon-green">VB</span>
+            <span className="block text-sm font-medium text-slate-300">Full-Stack & Systems</span>
           </button>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden items-center gap-7 md:flex">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-gray-400 hover:text-neon-green transition-colors text-sm font-medium"
+                className="text-sm font-medium text-slate-400 hover:text-white"
               >
                 {item.label}
               </button>
@@ -44,29 +44,28 @@ export function Header() {
               href="https://github.com/vbbaccin"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition-colors text-sm font-medium"
+              className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:border-neon-green/40 hover:bg-neon-green/10"
             >
               GitHub
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 hover:bg-dark-800 rounded-lg transition-colors"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="rounded-full border border-white/10 p-2 text-slate-300 transition-colors hover:border-neon-green/40 hover:text-white md:hidden"
+            onClick={() => setIsMenuOpen((value) => !value)}
+            aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-3 border-t border-dark-700/30 pt-4">
+          <div className="panel mt-4 space-y-2 p-3 md:hidden">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left px-4 py-2 text-gray-400 hover:text-neon-green hover:bg-dark-800/50 rounded-lg transition-colors"
+                className="block w-full rounded-2xl px-4 py-3 text-left text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </button>
@@ -75,9 +74,9 @@ export function Header() {
               href="https://github.com/vbbaccin"
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full px-4 py-2 rounded-lg bg-neon-green/10 text-neon-green hover:bg-neon-green/20 transition-colors text-center"
+              className="block rounded-2xl border border-neon-green/25 bg-neon-green/10 px-4 py-3 text-center text-sm font-medium text-neon-green"
             >
-              GitHub
+              Ver GitHub
             </a>
           </div>
         )}
